@@ -165,7 +165,7 @@ Note that in its current state, the migrations file gives hints to Dynamo about 
 
 # Dispose / using Statement
 
-If you are using the Dynamo geometry library in your C# plugins, you'll need to manually manage the geometry resources created in your functions **which are not returned out of your functions**. Any resources returned out of your functions will be managed by the Dynamo engine. There are two ways to do this, a "using" statement, or manual Dispose() calls. The using statement is documented [here](http://msdn.microsoft.com/en-us/library/yh598w02.aspx). 
+If you are using the Dynamo geometry library in your C# plugins older than the Dynamo 2.5 version, you'll need to manually manage the geometry resources created in your functions **which are not returned out of your functions**. Any resources returned out of your functions will be managed by the Dynamo engine. There are two ways to do this, a "using" statement, or manual Dispose() calls. The using statement is documented [here](http://msdn.microsoft.com/en-us/library/yh598w02.aspx). 
 
 ![](http://ih.constantcontact.com/fs167/1104412490796/img/1458.jpg)
 
@@ -192,6 +192,8 @@ With Dispose
     p2.Dispose();
     return l;
 ```
+Note: You don't need to manually manage the resources if you are using Dynamo version 2.5 or later, unless you have a complex use case, which may still require manual disposal. You can read more about this feature here in extensive detail. See [Dynamo Geometry Stability Improvements](https://forum.dynamobim.com/t/dynamo-geometry-stability-improvements-request-for-feedback/39297).
+
 # Can I use Generics ?
 
 So short answer is no, not currently in the zero touch importer, but you can of course use generics in your code, just not in the code that is directly imported where the type is not set.
